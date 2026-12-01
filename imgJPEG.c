@@ -92,12 +92,14 @@
  */
 
 #if TK_MAJOR_VERSION == 8 && TK_MINOR_VERSION == 0
+#define OPTCONST
 static int	ChnMatchJPEG _ANSI_ARGS_((Tcl_Interp *interp, Tcl_Channel chan,
 		    Tcl_Obj *fileName,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr));
 static int	ObjMatchJPEG _ANSI_ARGS_((Tcl_Interp *interp, Tcl_Obj *data,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr));
 #else
+#define OPTCONST const
 static int	ChnMatchJPEG _ANSI_ARGS_((Tcl_Channel chan,
 		    Tcl_Obj *fileName,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr,
@@ -118,7 +120,7 @@ static int	ChnWriteJPEG _ANSI_ARGS_((Tcl_Interp *interp,
 		    char *fileName, Tcl_Obj *format,
 		    Tk_PhotoImageBlock *blockPtr));
 static int	StringWriteJPEG _ANSI_ARGS_((Tcl_Interp *interp,
-		    Tcl_DString *dataPtr, Tcl_Obj *format,
+		    Tcl_Obj *format,
 		    Tk_PhotoImageBlock *blockPtr));
 
 Tk_PhotoImageFormat imgFmtJPEG = {
@@ -970,7 +972,7 @@ CommonReadJPEG(interp, cinfo, format, imageHandle, destX, destY,
     int srcX, srcY;		/* Coordinates of top-left pixel to be used
 				 * in image being read. */
 {
-    static char *jpegReadOptions[] = {"-fast", "-grayscale", NULL};
+    static OPTCONST char *jpegReadOptions[] = {"-fast", "-grayscale", NULL};
     int fileWidth, fileHeight, stopY, curY, outY, outWidth, outHeight;
     myblock bl;
 #define block bl.ck
@@ -1187,9 +1189,8 @@ ChnWriteJPEG(interp, fileName, format, blockPtr)
  */
 
 static int
-StringWriteJPEG(interp, dataPtr, format, blockPtr)
+StringWriteJPEG(interp, format, blockPtr)
     Tcl_Interp *interp;
-    Tcl_DString *dataPtr;
     Tcl_Obj *format;
     Tk_PhotoImageBlock *blockPtr;
 {
@@ -1197,6 +1198,7 @@ StringWriteJPEG(interp, dataPtr, format, blockPtr)
     struct my_error_mgr jerror;	/* for controlling libjpeg error handling */
     int result;
     Tcl_DString data;
+    Tcl_DString *dataPtr;
 
     if (load_jpeg_library(interp) != TCL_OK) {
 	return TCL_ERROR;
@@ -1262,7 +1264,7 @@ CommonWriteJPEG(interp, cinfo, format, blockPtr)
     Tcl_Obj *format;
     Tk_PhotoImageBlock *blockPtr;
 {
-    static char *jpegWriteOptions[] = {"-grayscale", "-optimize",
+    static OPTCONST char *jpegWriteOptions[] = {"-grayscale", "-optimize",
 	"-progressive", "-quality", "-smooth", NULL};
     JSAMPROW row_pointer[1];	/* pointer to original data scanlines */
     JSAMPARRAY buffer;		/* Intermediate row buffer */
