@@ -92,12 +92,14 @@
  */
 
 #if TK_MAJOR_VERSION == 8 && TK_MINOR_VERSION == 0
+#define OPTCONST
 static int	ChnMatchJPEG _ANSI_ARGS_((Tcl_Interp *interp, Tcl_Channel chan,
 		    Tcl_Obj *fileName,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr));
 static int	ObjMatchJPEG _ANSI_ARGS_((Tcl_Interp *interp, Tcl_Obj *data,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr));
 #else
+#define OPTCONST const
 static int	ChnMatchJPEG _ANSI_ARGS_((Tcl_Channel chan,
 		    Tcl_Obj *fileName,
 		    Tcl_Obj *format, int *widthPtr, int *heightPtr,
@@ -970,7 +972,7 @@ CommonReadJPEG(interp, cinfo, format, imageHandle, destX, destY,
     int srcX, srcY;		/* Coordinates of top-left pixel to be used
 				 * in image being read. */
 {
-    static char *jpegReadOptions[] = {"-fast", "-grayscale", NULL};
+    static OPTCONST char *jpegReadOptions[] = {"-fast", "-grayscale", NULL};
     int fileWidth, fileHeight, stopY, curY, outY, outWidth, outHeight;
     myblock bl;
 #define block bl.ck
@@ -1262,7 +1264,7 @@ CommonWriteJPEG(interp, cinfo, format, blockPtr)
     Tcl_Obj *format;
     Tk_PhotoImageBlock *blockPtr;
 {
-    static char *jpegWriteOptions[] = {"-grayscale", "-optimize",
+    static OPTCONST char *jpegWriteOptions[] = {"-grayscale", "-optimize",
 	"-progressive", "-quality", "-smooth", NULL};
     JSAMPROW row_pointer[1];	/* pointer to original data scanlines */
     JSAMPARRAY buffer;		/* Intermediate row buffer */
