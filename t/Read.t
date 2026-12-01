@@ -15,12 +15,14 @@ if (!Tk::Exists($mw)) {
     CORE::exit(0);
 }
 
-plan tests => 1;
+plan tests => 2;
 
 $mw->geometry('+10+10');
 my $image = $mw->Photo('-format' => 'jpeg', -file => $file);
 $mw->Label(-image => $image)->pack;
 pass 'Loaded and display image';
+my $imageString = $image->data(-format => 'jpeg');
+ok($imageString, 'Got string from image');
 $mw->update;
 $mw->after(500,[destroy => $mw]);
 MainLoop;
